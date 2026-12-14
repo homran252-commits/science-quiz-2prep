@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<title>مغامرة العلوم - الصف الثاني الإعدادي - الترم الأول</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AC%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg1:#081226; --bg2:#0f2a4a; --bg3:#123a5c;
+  --card:#122d4d; --card2:#17395f;
+  --ink:#eaf4ff; --dim:#a9c4dd;
+  --gold:#ffd166; --gold2:#ffb703;
+  --green:#31d0aa; --red:#ff6b6b;
+  --radius:20px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh; color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+  font-size:17px; line-height:1.7;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, #1d4e7a 0%, transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, #163a5f 0%, transparent 55%),
+    linear-gradient(160deg,var(--bg1),var(--bg2) 45%,var(--bg3));
+  background-attachment:fixed;
+}
+#app{max-width:640px; margin:0 auto; padding:16px 14px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:6px 0 14px}
+.brand{display:flex; align-items:center; gap:10px}
+.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;
+  background:linear-gradient(145deg,#ffd166,#ff9f1c); box-shadow:0 6px 18px rgba(255,183,3,.28)}
+.brand h1{font-size:19px; margin:0; font-weight:800; letter-spacing:.2px}
+.brand p{margin:0; font-size:12.5px; color:var(--dim)}
+.iconbtn{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); color:var(--ink);
+  width:42px;height:42px;border-radius:13px;font-size:19px;display:grid;place-items:center;cursor:pointer}
+.iconbtn:active{transform:scale(.96)}
+.hero{background:linear-gradient(150deg,rgba(49,208,170,.16),rgba(23,57,95,.6));
+  border:1px solid rgba(255,255,255,.12); border-radius:var(--radius); padding:16px 16px 14px; margin-bottom:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero h2{margin:0 0 6px; font-size:16.5px}
+.hero p{margin:0; color:var(--dim); font-size:13.5px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--green),#7be0c6); transition:width .5s ease}
+.bar b{display:block; font-size:12px; font-weight:600; color:var(--dim); margin-top:6px}
+.levels{display:grid; gap:12px}
+.lvl{position:relative; display:flex; align-items:center; gap:12px; text-align:right; width:100%;
+  background:linear-gradient(160deg,var(--card2),var(--card)); color:inherit; cursor:pointer;
+  border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:14px; font:inherit;
+  box-shadow:0 8px 22px rgba(0,0,0,.22); transition:transform .15s ease, border-color .2s ease}
+.lvl:active{transform:scale(.985)}
+.lvl.locked{opacity:.62; filter:saturate(.5)}
+.lvl.done{border-color:rgba(49,208,170,.5)}
+.num{flex:0 0 46px; width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;
+  background:rgba(255,209,102,.15); color:var(--gold); border:1px solid rgba(255,209,102,.35)}
+.lvl.done .num{background:rgba(49,208,170,.16); color:var(--green); border-color:rgba(49,208,170,.4)}
+.lvl .txt{flex:1; min-width:0}
+.lvl .txt strong{display:block; font-size:15.5px; font-weight:700; line-height:1.45}
+.lvl .txt span{display:block; font-size:12px; color:var(--dim); margin-top:2px}
+.badge{flex:0 0 auto; font-size:12px; padding:5px 9px; border-radius:99px; background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.12); color:var(--dim); white-space:nowrap}
+.badge.ok{background:rgba(49,208,170,.16); color:#9ff0dc; border-color:rgba(49,208,170,.35)}
+.foot{margin-top:18px; text-align:center; color:var(--dim); font-size:12px}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.qhead .mid{flex:1;text-align:center;font-size:13px;color:var(--dim)}
+.qcard{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.13); border-radius:var(--radius); padding:18px 16px; margin-bottom:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25); animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+.qtext{font-size:18px; font-weight:700; line-height:1.75; margin:0}
+.opts{display:grid; gap:10px}
+.opt{display:flex; align-items:center; gap:12px; width:100%; text-align:right; font:inherit; font-size:16px;
+  color:var(--ink); background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.14);
+  border-radius:16px; padding:14px; cursor:pointer; min-height:58px; transition:.18s}
+.opt:active{transform:scale(.99)}
+.opt .k{flex:0 0 30px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(255,255,255,.1); font-size:14px; font-weight:700; color:var(--dim)}
+.opt.correct{border-color:var(--green); background:rgba(49,208,170,.18)}
+.opt.correct .k{background:var(--green); color:#04261f}
+.opt.wrong{border-color:var(--red); background:rgba(255,107,107,.16); animation:shake .32s}
+.opt.wrong .k{background:var(--red); color:#2b0505}
+.opt.dim{opacity:.5}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:14px; border-radius:16px; padding:13px 14px; font-size:14.5px; display:none;
+  border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06); animation:pop .25s ease}
+.fb.show{display:block}
+.fb.good{border-color:rgba(49,208,170,.45); background:rgba(49,208,170,.12)}
+.fb.bad{border-color:rgba(255,107,107,.45); background:rgba(255,107,107,.1)}
+.fb strong{display:block; margin-bottom:4px; font-size:15px}
+.fb.good strong{color:#8ff0da}
+.fb.bad strong{color:#ffb3b3}
+.btn{display:block; width:100%; font:inherit; font-weight:800; font-size:16.5px; color:#04261f; cursor:pointer;
+  border:none; border-radius:16px; padding:15px; margin-top:14px;
+  background:linear-gradient(145deg,#7be0c6,#31d0aa); box-shadow:0 10px 24px rgba(49,208,170,.28)}
+.btn:active{transform:scale(.99)}
+.btn.gold{color:#3a2400; background:linear-gradient(145deg,#ffe08a,#ffb703); box-shadow:0 10px 24px rgba(255,183,3,.25)}
+.btn.ghost{background:rgba(255,255,255,.08); color:var(--ink); border:1px solid rgba(255,255,255,.16); box-shadow:none}
+.btn[disabled]{opacity:.45; pointer-events:none}
+.score-wrap{text-align:center; padding:10px 4px 4px}
+.ring{width:150px;height:150px;margin:6px auto 10px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:conic-gradient(var(--green) var(--p,0%), rgba(255,255,255,.1) 0);}
+.ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:#0d2340}
+.ring .val{position:relative;font-size:34px;font-weight:800}
+.ring .val small{display:block;font-size:12.5px;color:var(--dim);font-weight:600}
+.stars{font-size:26px;letter-spacing:4px;margin:2px 0 8px}
+.res-t{font-size:19px;font-weight:800;margin:2px 0 4px}
+.res-s{color:var(--dim);font-size:14px;margin:0 0 6px}
+.lessons{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.lessons li{font-size:11.5px;color:var(--dim);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:99px;padding:4px 9px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>var LEVELS = [{"title":"حالات المادة ونظرية الجسيمات","lessons":["حالات المادة وخصائصها","نظرية الجسيمات للمادة"],"questions":[{"q":"المادة هي كل ما:","o":["له كتلة ويشغل حيزًا","له لون","نراه بالعين","له وزن فقط"],"a":0,"e":"المادة كل ما له كتلة ويشغل حيزًا، وكتلتها مقدار ثابت لا يتغير من مكان لآخر."},{"q":"أي الحالات الآتية لها حجم ثابت وشكلها شكل الإناء؟","o":["السائلة","الصلبة","الغازية","لا شيء منها"],"a":0,"e":"السائل له حجم ثابت وشكله شكل الإناء، ويقدر على الانسياب."},{"q":"الحالة الرابعة من حالات المادة هي:","o":["البلازما","الجليد","البخار","الغاز المضغوط"],"a":0,"e":"البلازما حالة رابعة للمادة: غاز متأين يوجد في الشمس والنجوم والبرق."},{"q":"تتكون البلازما من:","o":["أيونات موجبة وإلكترونات حرة","جزيئات ماء","ذرات متعادلة فقط","إلكترونات فقط"],"a":0,"e":"البلازما غاز متأين يتكون من أيونات موجبة وإلكترونات حرة."},{"q":"المادة الموجودة في الشمس والنجوم توجد في حالة:","o":["البلازما","الصلبة","السائلة","الغازية"],"a":0,"e":"الشمس والنجوم والبرق والشفق القطبي أمثلة على البلازما."},{"q":"جسيمات نفس المادة:","o":["متماثلة","مختلفة دائمًا","لا توجد جسيمات","تختلف باختلاف حجم الجسم"],"a":0,"e":"من فروض نظرية الجسيمات أن جسيمات نفس المادة متماثلة وتختلف عن جسيمات المواد الأخرى."},{"q":"يعود قابلية الغاز للانضغاط إلى:","o":["كبر المسافات البينية بين جسيماته","قوة التجاذب الكبيرة بين جسيماته","ثبات جسيماته في مكانها","صغر حجم جسيماته"],"a":0,"e":"المسافات البينية في الغاز كبيرة، ولهذا يقبل الغاز الانضغاط."},{"q":"أي العبارات الآتية صحيحة عن جسيمات المادة؟","o":["في حركة مستمرة وتختلف سرعتها حسب حالة المادة","ثابتة لا تتحرك أبدًا","تتحرك في الصلبة فقط","لا توجد مسافات بينها"],"a":0,"e":"للجسيمات طاقة حركة، فهي في حركة مستمرة وتختلف سرعتها حسب حالة المادة."},{"q":"توجد بين جسيمات المادة قوى:","o":["تجاذب","نفور فقط","انعدام","مغناطيسية فقط"],"a":0,"e":"توجد بين الجسيمات قوى تجاذب، وتختزن بها طاقة وضع."},{"q":"المسافات البينية بين الجسيمات تكون أكبر ما يمكن في الحالة:","o":["الغازية","الصلبة","السائلة","نفسها في كل الحالات"],"a":0,"e":"المسافات البينية تختلف باختلاف حالة المادة، وهي أكبر في الغاز."}]},{"title":"تغير حالات المادة والتبخر والغليان","lessons":["تغير حالات المادة","التبخر والغليان"],"questions":[{"q":"درجة انصهار الثلج عند الضغط الجوي المعتاد:","o":["0 س°","100 س°","50 س°","37 س°"],"a":0,"e":"ينصهر الثلج عند صفر درجة مئوية عند الضغط الجوي المعتاد."},{"q":"درجة غليان الماء عند الضغط الجوي المعتاد:","o":["100 س°","0 س°","37 س°","50 س°"],"a":0,"e":"يغلي الماء عند 100 س° عند الضغط الجوي المعتاد."},{"q":"أثناء الانصهار درجة الحرارة:","o":["تظل ثابتة حتى تمام الانصهار","ترتفع باستمرار","تنخفض باستمرار","تتغير عشوائيًا"],"a":0,"e":"درجة الحرارة تظل ثابتة أثناء الانصهار وأثناء الغليان حتى تتم العملية."},{"q":"تكون قطرات الماء على سطح زجاجي بارد يسمى:","o":["تكثفًا","انصهارًا","تساميًا","تبخرًا"],"a":0,"e":"التكثف تحول الغاز إلى سائل بفقد الحرارة."},{"q":"تحول الغاز إلى سائل يسمى:","o":["التكثف","التبخر","الانصهار","التسامي"],"a":0,"e":"التكثف: غاز إلى سائل بفقد حرارة، وهو عكس التبخر."},{"q":"تحول الماء من حالة إلى أخرى:","o":["تغير فيزيائي لا تتكون فيه مواد جديدة","تغير كيميائي تتكون فيه مواد جديدة","تحلل للماء","احتراق الهيدروجين"],"a":0,"e":"التحول من حالة لأخرى تغير فيزيائي لا يتغير فيه تركيب الجزيئات ولا تتكون مواد جديدة."},{"q":"تحول الثلج الجاف مباشرة إلى غاز يسمى:","o":["التسامي","الانصهار","التكثف","التجمد"],"a":0,"e":"التسامي: تحول الصلب إلى غاز مباشرة دون المرور بالسائل، مثل الثلج الجاف واليود."},{"q":"أي مما يلي يزيد معدل التبخر؟","o":["ارتفاع درجة الحرارة","زيادة الرطوبة","نقص مساحة السطح","هدوء الهواء"],"a":0,"e":"يزداد التبخر بارتفاع الحرارة وزيادة مساحة السطح ونقص الرطوبة وزيادة سرعة الهواء."},{"q":"التبخر يحدث:","o":["من سطح السائل عند أي درجة حرارة دون فقاعات","في كل أجزاء السائل مع فقاعات","عند 100 س° فقط","من قاع الإناء فقط"],"a":0,"e":"التبخر يحدث لجزيئات سطح السائل عند أي درجة حرارة أقل من الغليان ودون فقاعات."},{"q":"القدر الكاتم يوفر الوقود لأنه:","o":["يرفع درجة غليان الماء فيقل زمن الطهي","يبرد الطعام بسرعة","يزيد نسبة الرطوبة","يخفض ضغط البخار"],"a":0,"e":"القدر الكاتم يحبس بخار الماء فيزيد الضغط، فيغلي الماء عند درجة أعلى ويقل زمن الطهي."}]},{"title":"الطاقة الداخلية ودرجة الحرارة والحرارة النوعية","lessons":["الطاقة الداخلية ودرجة الحرارة","الحرارة النوعية"],"questions":[{"q":"النظام الذي يتبادل الطاقة والمادة مع الوسط المحيط:","o":["المفتوح","المغلق","المعزول","المفتوح والمغلق معًا"],"a":0,"e":"النظام المفتوح يتبادل الطاقة والمادة، والمغلق يتبادل الطاقة دون المادة."},{"q":"النظام الذي لا يتبادل طاقة ولا مادة:","o":["المعزول","المفتوح","المغلق","المتصل"],"a":0,"e":"النظام المعزول لا يتبادل شيئًا مع الوسط المحيط."},{"q":"الطاقة الداخلية لنظام تساوي:","o":["مجموع طاقة الحركة وطاقة الوضع لجسيماته","طاقة الحركة فقط","درجة الحرارة","مجموع الكتلة والحجم"],"a":0,"e":"الطاقة الداخلية = مجموع طاقة الحركة وطاقة الوضع لجسيمات النظام."},{"q":"درجة الحرارة تعبر عن:","o":["متوسط طاقة حركة الجسيمات","مجموع طاقة الوضع","كمية الحرارة المنتقلة","كتلة النظام"],"a":0,"e":"درجة الحرارة تمثل متوسط طاقة حركة الجسيمات، أي درجة سخونة أو برودة النظام."},{"q":"الحرارة هي:","o":["كمية الطاقة المنتقلة بين جسمين لاختلاف درجة حرارتهما","متوسط طاقة حركة الجسيمات","مجموع الطاقة الداخلية","درجة سخونة الجسم فقط"],"a":0,"e":"الحرارة كمية الطاقة المنتقلة بين جسمين لاختلاف درجة حرارتهما."},{"q":"أيهما ترتفع درجة حرارته أكثر عند اكتساب نفس كمية الحرارة وكتلة متساوية؟","o":["الزيت","الماء","نفس الشيء","لا ترتفع درجة حرارة أي منهما"],"a":0,"e":"ترتفع درجة حرارة الزيت أكثر من كتلة مساوية من الماء عند اكتسابهما نفس الحرارة."},{"q":"الماء سائل جيد للتبريد لأن:","o":["حرارته النوعية عالية","كتلته صغيرة","لونه شفاف","يغلي بسرعة"],"a":0,"e":"الماء يمتص كمية كبيرة من الحرارة دون ارتفاع كبير في درجة حرارته لأن حرارته النوعية عالية."},{"q":"الحرارة النوعية للمواد:","o":["تختلف من مادة لأخرى","ثابتة لكل المواد","تعتمد على الكتلة فقط","لا علاقة لها بنوع المادة"],"a":0,"e":"الحرارة النوعية خاصية تختلف من مادة لأخرى."},{"q":"الحرارة النوعية هي كمية الحرارة اللازمة لرفع درجة حرارة:","o":["1 كجم من المادة درجة واحدة","1 جرام من المادة درجة واحدة","1 كجم من المادة 10 درجات","أي كتلة درجة واحدة"],"a":0,"e":"الحرارة النوعية: كمية الحرارة اللازمة لرفع درجة حرارة 1 كجم من المادة درجة واحدة."}]},{"title":"طرق انتقال الحرارة","lessons":["طرق انتقال الحرارة"],"questions":[{"q":"تنتقل الحرارة بالحمل في:","o":["السوائل والغازات","الصلبة فقط","الفراغ فقط","الصلبة والسوائل فقط"],"a":0,"e":"الحمل انتقال الحرارة بتيارات في السوائل والغازات."},{"q":"تصنع مقابض أواني الطهي من البلاستيك لأنه:","o":["رديء التوصيل للحرارة","جيد التوصيل للحرارة","أفضل من الفلزات في التوصيل","لا يتأثر بالحرارة أبدًا"],"a":0,"e":"الخشب والبلاستيك رديئة التوصيل (عازلة)، لذلك تصنع منها المقابض."},{"q":"نسيم البحر يحدث نهارًا لأن اليابس يسخن أسرع من الماء بسبب:","o":["انخفاض حرارته النوعية","ارتفاع حرارته النوعية","شدة الرياح","كبر كتلته"],"a":0,"e":"اليابس حرارته النوعية أقل فيسخن أسرع، فيهبط الهواء البارد من البحر إلى البر."},{"q":"في التوصيل:","o":["تنتقل الحرارة بتصادم الجسيمات دون أن تنتقل من أماكنها","تنتقل الجسيمات نفسها مع الحرارة","تنتقل الحرارة بتيارات صاعدة","تنتقل الحرارة بالفراغ"],"a":0,"e":"التوصيل انتقال الحرارة عبر المادة بتصادم الجسيمات دون أن تنتقل من أماكنها."},{"q":"ساق معدنية تسخن من طرفها مثال على:","o":["التوصيل","الحمل","الإشعاع","التسامي"],"a":0,"e":"الفلزات جيدة التوصيل، والحرارة تنتقل فيها بالتوصيل."},{"q":"نسيم البحر مثال على:","o":["الحمل","التوصيل","الإشعاع","التبخر"],"a":0,"e":"تيارات الحمل في الهواء هي سبب نسيم البحر."},{"q":"انتقال حرارة الشمس إلى الأرض يحدث عن طريق:","o":["الإشعاع","التوصيل","الحمل","التبخر"],"a":0,"e":"الإشعاع ينتقل بالموجات الكهرومغناطيسية ولا يحتاج وسطًا."},{"q":"أي المواد الآتية جيدة التوصيل للحرارة؟","o":["الفلزات","الخشب","البلاستيك","الهواء"],"a":0,"e":"الفلزات جيدة التوصيل، والخشب والبلاستيك والهواء رديئة التوصيل."},{"q":"كاميرا الترموجراف تلتقط:","o":["الأشعة تحت الحمراء","الضوء المرئي","الأشعة السينية","الموجات الصوتية"],"a":0,"e":"الترموجراف تلتقط الأشعة تحت الحمراء، والثعابين تحس بها لتصيد ليلًا."},{"q":"تنتقل الحرارة من الجسم:","o":["الأعلى درجة حرارة إلى الأقل حتى يتساويا","الأقل درجة حرارة إلى الأعلى","الأكبر كتلة إلى الأصغر","الأثقل إلى الأخف"],"a":0,"e":"تنتقل الحرارة من الجسم الأعلى درجة حرارة إلى الأقل حتى تتساوى الدرجتان."}]},{"title":"التفاعلات الكيميائية وبقاء الكتلة وكيمياء التغذية","lessons":["التفاعلات الكيميائية","المعادلة الكيميائية وبقاء الكتلة","كيمياء التغذية"],"questions":[{"q":"أي مما يلي تغير كيميائي؟","o":["احتراق الشمع","انصهار الشمع","ذوبان السكر في الماء","تقطيع الورق"],"a":0,"e":"التغير الكيميائي ينتج عنه مواد جديدة، مثل احتراق الشمع."},{"q":"إضافة نترات الفضة إلى كلوريد الصوديوم ينتج:","o":["راسب أبيض","غاز","ضوء","لا يحدث شيء"],"a":0,"e":"يتكون راسب أبيض من كلوريد الفضة، وهو دليل على حدوث تفاعل."},{"q":"لوح الخارصين في كبريتات النحاس: زال اللون الأزرق لأن:","o":["تكون محلول كبريتات الخارصين عديم اللون","تبخر الماء","ذاب النحاس","تجمد المحلول"],"a":0,"e":"يتكون محلول كبريتات الخارصين عديم اللون ويتجمع نحاس بني محمر."},{"q":"المعادلة الكيميائية تكون موزونة عندما:","o":["تتساوى أعداد ذرات كل عنصر في الطرفين","تتساوى أعداد الجزيئات فقط","يكون السهم مستقيمًا","تتساوى كتل المواد فقط"],"a":0,"e":"في المعادلة الموزونة يتساوى عدد ذرات كل عنصر في المتفاعلات والنواتج."},{"q":"قانون بقاء الكتلة ينص على أن:","o":["كتلة المتفاعلات = كتلة النواتج","الكتلة تزيد بعد التفاعل","الكتلة تقل بعد التفاعل","الكتلة تختفي في التفاعل"],"a":0,"e":"مجموع كتل المواد الداخلة يساوي مجموع كتل النواتج؛ الذرات يعاد ترتيبها فقط."},{"q":"العامل الحفاز:","o":["يزيد سرعة التفاعل دون أن يستهلك","يزيد كتلة النواتج","يبطئ التفاعل","يستهلك في التفاعل"],"a":0,"e":"العامل الحفاز يزيد سرعة التفاعل دون أن يستهلك، ويكتب على السهم."},{"q":"أول من صاغ قانون بقاء الكتلة:","o":["لافوازييه","نيوتن","أينشتاين","فيجنر"],"a":0,"e":"لافوازييه أول من صاغ قانون بقاء الكتلة، وأثبت أن الأكسجين أساسي في الاحتراق."},{"q":"وحدات بناء البروتينات هي:","o":["الأحماض الأمينية","الجلوكوز","الدهون","النشا"],"a":0,"e":"البروتينات مكونة من أحماض أمينية، وتدخل في بناء العضلات وإصلاح الخلايا."},{"q":"محلول بندكت يستخدم للكشف عن:","o":["الجلوكوز","النشا","الدهون","البروتين"],"a":0,"e":"بندكت الأزرق يتغير لونه مع الجلوكوز عند التسخين في حمام مائي."},{"q":"اليود يستخدم للكشف عن:","o":["النشا","الجلوكوز","الدهون","البروتين"],"a":0,"e":"محلول اليود على البطاطس يكشف عن النشا."}]},{"title":"البناء الضوئي والتنفس الخلوي","lessons":["عملية البناء الضوئي","عملية التنفس الخلوي"],"questions":[{"q":"استنتج فان هيلمونت من تجربته أن:","o":["الماء أساسي في نمو الشجرة","التربة هي الغذاء الأساسي","الهواء لا يؤثر في النمو","الضوء غير مهم للنبات"],"a":0,"e":"زادت كتلة الشجرة كثيرًا مع ثبات كتلة التربة تقريبًا، فاستنتج أن الماء أساسي في النمو."},{"q":"التفاعلات الضوئية تتم في:","o":["الجرانا","الستروما","السيتوبلازم","الميتوكوندريا"],"a":0,"e":"التفاعلات الضوئية تتم في الجرانا (الأقراص) داخل البلاستيدة الخضراء."},{"q":"اللون الذي ينفذه الكلوروفيل:","o":["الأخضر","الأحمر","الأزرق","البنفسجي"],"a":0,"e":"الكلوروفيل يمتص الأزرق والأحمر وينفذ الأخضر، لذلك تبدو الأوراق خضراء."},{"q":"في الورقة المبرقشة يتحول اليود إلى أزرق داكن في:","o":["المناطق الخضراء المعرضة للضوء","المناطق المغطاة","كل الورقة","العروق فقط"],"a":0,"e":"الأزرق الداكن يظهر في المناطق الخضراء فقط، فيثبت دور الكلوروفيل والضوء."},{"q":"الناتج الثانوي للبناء الضوئي:","o":["الأكسجين","ثاني أكسيد الكربون","النيتروجين","الماء"],"a":0,"e":"في الستروما يتحد الهيدروجين مع ثاني أكسيد الكربون لتكوين الجلوكوز، ويخرج الأكسجين ناتجًا ثانويًا."},{"q":"أي العوامل الآتية يؤثر في معدل البناء الضوئي؟","o":["شدة الاستضاءة ودرجة الحرارة وتركيز ثاني أكسيد الكربون","لون الإناء فقط","كتلة التربة","ارتفاع النبات عن الأرض"],"a":0,"e":"من العوامل المؤثرة في معدل البناء الضوئي شدة الاستضاءة ودرجة الحرارة وتركيز ثاني أكسيد الكربون."},{"q":"مكان المرحلة الأولى من التنفس الخلوي:","o":["السيتوبلازم","الميتوكوندريا","النواة","الجرانا"],"a":0,"e":"في السيتوبلازم دون أكسجين يتحلل الجلوكوز إلى جزيئين من حمض البيروفيك بطاقة محدودة."},{"q":"المرحلة التي تنتج كمية كبيرة من الطاقة تتم في:","o":["الميتوكوندريا","السيتوبلازم","الجدار الخلوي","البلاستيدات"],"a":0,"e":"في الميتوكوندريا بوجود الأكسجين تنتج كمية كبيرة من الطاقة والماء وثاني أكسيد الكربون."},{"q":"تتنفس النباتات:","o":["نهارًا وليلًا","نهارًا فقط","ليلًا فقط","عند الجفاف فقط"],"a":0,"e":"التنفس يحدث نهارًا وليلًا، أما البناء الضوئي فنهارًا فقط لتوافر الضوء."},{"q":"يتعكر ماء الجير الرائق بوجود:","o":["ثاني أكسيد الكربون","الأكسجين","النيتروجين","الهيدروجين"],"a":0,"e":"يتعكر ماء الجير بمرور ثاني أكسيد الكربون، وهو دليل على التنفس."}]},{"title":"تغير سطح الأرض والمعادن والتربة","lessons":["تغير سطح الأرض","المعادن والتربة"],"questions":[{"q":"صاحب فرضية الانجراف القاري:","o":["ألفريد فيجنر","نيوتن","لافوازييه","فان هيلمونت"],"a":0,"e":"اقترح ألفريد فيجنر فرضية الانجراف القاري لتفسير تغير شكل خريطة العالم."},{"q":"تتحرك الصفائح الأرضية فوق طبقة:","o":["الأسينوسفير","القشرة","الغلاف الجوي","الستروما"],"a":0,"e":"تتحرك الصفائح ببطء فوق الأسينوسفير بسبب تيارات الحمل."},{"q":"تقارب صفيحتين محيطيتين ينتج:","o":["جزرًا بركانية","وديانًا","صحراء","بحيرات مالحة"],"a":0,"e":"الحركة التقاربية بين صفيحتين محيطيتين تكون جزرًا بركانية مثل اليابان."},{"q":"تتوزع الزلازل والبراكين:","o":["على حدود الصفائح في نمط واضح","في أماكن عشوائية","في وسط القارات فقط","في المحيطات فقط"],"a":0,"e":"الزلازل والبراكين تتوزع في نمط واضح على حدود الصفائح."},{"q":"حفرة جبل الكامل في الصحراء الغربية سببها:","o":["نيزك","بركان","زلزال","انزلاق أرضي"],"a":0,"e":"النيازك كتل صخرية تسقط على الأرض وتسبب حفرًا دائرية، منها حفرة جبل الكامل."},{"q":"أي المعادن الآتية شفاف؟","o":["الكوارتز","التلك","الميكا","الهيماتيت"],"a":0,"e":"الكوارتز شفاف، والتلك معتم، والميكا نصف شفاف."},{"q":"المعدن الأحمر المنتشر في الصحراء الشرقية:","o":["الهيماتيت","الكبريت","الهاليت","الكوارتز"],"a":0,"e":"الهيماتيت أكسيد الحديد الأحمر، وينتشر في الصحراء الشرقية بمصر."},{"q":"تربة دلتا النيل نوعها:","o":["منقولة","متبقية","بركانية","صحراوية"],"a":0,"e":"تربة النيل في الدلتا تربة منقولة، أما تربة مريوط فمتبقية."},{"q":"الأوبال شبه معدن لأنه:","o":["غير متبلر","شفاف","عضوي","صلب جدًا"],"a":0,"e":"الأوبال شبه معدن لأنه غير متبلر، والهاليت (ملح الطعام) معدن."},{"q":"المعدن مادة:","o":["صلبة طبيعية غير عضوية متبلرة ذات تركيب كيميائي محدد","عضوية","صناعية","سائلة"],"a":0,"e":"المعدن مادة صلبة طبيعية غير عضوية ذات نظام بلوري وتركيب كيميائي محدد."}]}];</script>
+<script>
+(function(){
+  var KEY='ulum2prep_v1', PASS=0.6;
+  var app=document.getElementById('app');
+  var st=load(), cur=null, ac=null;
+
+  function load(){ try{ var s=JSON.parse(localStorage.getItem(KEY)); if(s&&typeof s.unlocked==='number'&&s.best) return s; }catch(e){} return {best:{},unlocked:1,sound:true}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+  function d(n){ try{ return Number(n).toLocaleString('ar-EG',{useGrouping:false}); }catch(e){ return String(n); } }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function beep(f,dur,type){ if(!st.sound) return; try{
+      ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+      var o=ac.createOscillator(), g=ac.createGain();
+      o.type=type||'sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.16, ac.currentTime+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime+dur);
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+dur+0.03);
+    }catch(e){} }
+  function sGood(){ beep(680,0.12,'triangle'); setTimeout(function(){ beep(1020,0.16,'triangle'); },110); }
+  function sBad(){ beep(230,0.16,'sawtooth'); setTimeout(function(){ beep(165,0.2,'sawtooth'); },140); }
+  function sWin(){ [523,659,784,1047].forEach(function(f,i){ setTimeout(function(){ beep(f,0.18,'triangle'); }, i*130); }); }
+
+  function topBar(back){
+    var t=el('div','top');
+    var b=el('div','brand');
+    b.innerHTML='<div class="logo">🔬</div><div><h1>مغامرة العلوم</h1><p>الصف الثاني الإعدادي - الترم الأول</p></div>';
+    t.appendChild(b);
+    var right=el('div');
+    right.style.display='flex'; right.style.gap='8px';
+    if(back){ var bb=el('button','iconbtn','←'); bb.setAttribute('aria-label','رجوع'); bb.onclick=back; right.appendChild(bb); }
+    var sb=el('button','iconbtn', st.sound?'🔊':'🔇');
+    sb.setAttribute('aria-label','الصوت');
+    sb.onclick=function(){ st.sound=!st.sound; save(); sb.textContent=st.sound?'🔊':'🔇'; };
+    right.appendChild(sb);
+    t.appendChild(right);
+    return t;
+  }
+
+  function doneCount(){ var n=0; for(var k in st.best){ if(st.best[k]!=null) n++; } return n; }
+
+  function showHome(){
+    app.innerHTML='';
+    app.appendChild(topBar(null));
+    var total=LEVELS.length, done=doneCount();
+    var hero=el('div','hero');
+    hero.innerHTML='<h2>سبعة مستويات.. درس ورا درس</h2>'+
+      '<p>اختر مستوى وابدأ الأسئلة. كل مستوى يفتح اللي بعده لما تنجح فيه.</p>'+
+      '<div class="bar"><i style="width:'+Math.round(done/total*100)+'%"></i></div>'+
+      '<b>خلصت '+d(done)+' من '+d(total)+' مستويات</b>';
+    app.appendChild(hero);
+
+    var list=el('div','levels');
+    LEVELS.forEach(function(lv,i){
+      var unlocked = i < st.unlocked;
+      var best = st.best[i];
+      var card=el('button','lvl'+(unlocked?'':' locked')+(best!=null?' done':''));
+      var badge = best!=null ? '<span class="badge ok">'+d(best)+' / '+d(lv.questions.length)+'</span>'
+                  : (unlocked ? '<span class="badge">ابدأ</span>' : '<span class="badge">🔒</span>');
+      card.innerHTML='<div class="num">'+(unlocked?d(i+1):'🔒')+'</div>'+
+        '<div class="txt"><strong>'+esc(lv.title)+'</strong><span>'+esc(lv.lessons.join(' · '))+'</span></div>'+badge;
+      card.onclick=function(){ if(!unlocked){ flashLocked(card); return; } startLevel(i); };
+      list.appendChild(card);
+    });
+    app.appendChild(list);
+
+    var f=el('div','foot','تقدمك محفوظ على هذا الجهاز فقط. الأسئلة من منهج العلوم للصف الثاني الإعدادي - الترم الأول.');
+    app.appendChild(f);
+    window.scrollTo(0,0);
+  }
+
+  function flashLocked(card){
+    card.animate? card.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:280}) : null;
+  }
+
+  function startLevel(i){
+    var lv=LEVELS[i];
+    var qs=lv.questions.map(function(q){
+      var opts=shuffle(q.o.map(function(text,j){ return {text:text, ok:j===q.a}; }));
+      return {q:q.q, opts:opts, e:q.e};
+    });
+    cur={li:i, qs:shuffle(qs), idx:0, score:0, answered:false};
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    var lv=LEVELS[cur.li], q=cur.qs[cur.idx], n=cur.qs.length;
+    app.innerHTML='';
+    app.appendChild(topBar(showHome));
+
+    var head=el('div','qhead');
+    var mid=el('div','mid','المستوى '+d(cur.li+1)+' · سؤال '+d(cur.idx+1)+' من '+d(n));
+    head.appendChild(mid);
+    app.appendChild(head);
+
+    var bar=el('div','bar');
+    bar.innerHTML='<i style="width:'+(cur.idx/n*100)+'%"></i>';
+    app.appendChild(bar);
+
+    var card=el('div','qcard');
+    card.innerHTML='<p class="qtext">'+esc(q.q)+'</p>';
+    app.appendChild(card);
+
+    var opts=el('div','opts');
+    var keys=['أ','ب','ج','د'];
+    q.opts.forEach(function(o,j){
+      var b=el('button','opt');
+      b.innerHTML='<span class="k">'+keys[j]+'</span><span>'+esc(o.text)+'</span>';
+      b.onclick=function(){ answer(j, b); };
+      opts.appendChild(b);
+    });
+    app.appendChild(opts);
+
+    var fb=el('div','fb'); fb.id='fb'; app.appendChild(fb);
+
+    var nb=el('button','btn','السؤال التالي');
+    nb.id='next'; nb.style.display='none';
+    nb.onclick=nextQuestion;
+    app.appendChild(nb);
+    window.scrollTo(0,0);
+  }
+
+  function answer(j, btn){
+    if(cur.answered) return;
+    cur.answered=true;
+    var q=cur.qs[cur.idx];
+    var correct = q.opts[j].ok;
+    var btns=Array.prototype.slice.call(document.querySelectorAll('.opt'));
+    btns.forEach(function(b,k){
+      if(q.opts[k].ok) b.classList.add('correct');
+      else if(k===j) b.classList.add('wrong');
+      else b.classList.add('dim');
+      b.onclick=null;
+    });
+    var fb=document.getElementById('fb');
+    if(correct){ cur.score++; fb.className='fb show good'; fb.innerHTML='<strong>إجابة صحيحة ✅</strong>'+esc(q.e); sGood(); }
+    else {
+      var right='';
+      q.opts.forEach(function(o){ if(o.ok) right=o.text; });
+      fb.className='fb show bad';
+      fb.innerHTML='<strong>الإجابة الصحيحة: '+esc(right)+'</strong>'+esc(q.e);
+      sBad();
+    }
+    var nb=document.getElementById('next');
+    nb.style.display='block';
+    nb.textContent = (cur.idx===cur.qs.length-1) ? 'شوف النتيجة' : 'السؤال التالي';
+    nb.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  function nextQuestion(){
+    cur.answered=false;
+    cur.idx++;
+    if(cur.idx >= cur.qs.length) showResult();
+    else renderQuestion();
+  }
+
+  function showResult(){
+    var lv=LEVELS[cur.li], n=cur.qs.length, sc=cur.score;
+    var pct=Math.round(sc/n*100);
+    var pass = sc >= Math.ceil(n*PASS);
+    var prev = st.best[cur.li];
+    if(prev==null || sc>prev){ st.best[cur.li]=sc; }
+    if(pass && st.unlocked < cur.li+2) st.unlocked = cur.li+2;
+    save();
+    if(pass) sWin();
+
+    app.innerHTML='';
+    app.appendChild(topBar(showHome));
+
+    var wrap=el('div','score-wrap');
+    var stars = pass ? (pct>=90?'⭐⭐⭐':(pct>=75?'⭐⭐':'⭐')) : '⭐';
+    wrap.innerHTML='<div class="ring" style="--p:'+pct+'%"><div class="val">'+d(pct)+'%<small>'+d(sc)+' من '+d(n)+'</small></div></div>'+
+      '<div class="stars">'+stars+'</div>'+
+      '<div class="res-t">'+(pass?'مبروك! نجحت في المستوى':'لسه محتاج تحاول تاني')+'</div>'+
+      '<p class="res-s">'+(pass? 'المستوى '+(cur.li<LEVELS.length-1? d(cur.li+2)+' اتفتح لك' : 'ده آخر مستوى، خلصت كل المستويات!') : 'تحتاج '+d(Math.ceil(n*PASS))+' إجابات صحيحة من '+d(n)+' عشان تفتح المستوى اللي بعده.')+'</p>'+
+      '<ul class="lessons">'+lv.lessons.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
+    app.appendChild(wrap);
+
+    if(pass && cur.li < LEVELS.length-1){
+      var nx=el('button','btn gold','المستوى التالي ←');
+      nx.onclick=function(){ startLevel(cur.li+1); };
+      app.appendChild(nx);
+    } else if(pass){
+      var again=el('button','btn gold','العب من الأول');
+      again.onclick=function(){ startLevel(0); };
+      app.appendChild(again);
+    } else {
+      var retry=el('button','btn gold','حاول تاني');
+      retry.onclick=function(){ startLevel(cur.li); };
+      app.appendChild(retry);
+    }
+    var back=el('button','btn ghost','القائمة الرئيسية');
+    back.onclick=showHome;
+    app.appendChild(back);
+    window.scrollTo(0,0);
+  }
+
+  showHome();
+})();
+</script>
+</body>
+</html>

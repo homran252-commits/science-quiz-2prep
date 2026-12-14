@@ -290,7 +290,7 @@ body{
 
     var wrap=el('div','score-wrap');
     var stars = pass ? (pct>=90?'⭐⭐⭐':(pct>=75?'⭐⭐':'⭐')) : '⭐';
-    wrap.innerHTML='<div class="ring" style="--p:'+pct+'%"><div class="val">'+d(pct)+'%<small>'+d(sc)+' من '+d(n)+'</small></div></div>'+
+    wrap.innerHTML='<div class="ring" style="--p:'+pct+'%"><div class="val">'+d(pct)+'٪<small>'+d(sc)+' من '+d(n)+'</small></div></div>'+
       '<div class="stars">'+stars+'</div>'+
       '<div class="res-t">'+(pass?'مبروك! نجحت في المستوى':'لسه محتاج تحاول تاني')+'</div>'+
       '<p class="res-s">'+(pass? 'المستوى '+(cur.li<LEVELS.length-1? d(cur.li+2)+' اتفتح لك' : 'ده آخر مستوى، خلصت كل المستويات!') : 'تحتاج '+d(Math.ceil(n*PASS))+' إجابات صحيحة من '+d(n)+' عشان تفتح المستوى اللي بعده.')+'</p>'+
